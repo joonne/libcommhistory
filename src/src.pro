@@ -119,6 +119,7 @@ HEADERS += \
            smshistory_p.h \
            callhistory_p.h \
            groupmodel_p.h \
+           grouprecipients_p.h \
            conversationmodel_p.h \
            recipient_p.h \
            recipienteventmodel_p.h \
@@ -135,6 +136,7 @@ SOURCES += commonutils.cpp \
            callhistory.cpp \
            callmodel.cpp \
            groupmodel.cpp \
+           grouprecipients.cpp \
            group.cpp \
            adaptor.cpp \
            debug.cpp \

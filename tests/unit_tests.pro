@@ -31,5 +31,6 @@ SUBDIRS = \
     ut_groupmodel \
     ut_recentcontactsmodel \
     ut_singleeventmodel \
-    ut_recipienteventmodel
+    ut_recipienteventmodel \
+    ut_grouprecipients
 

@@ -35,6 +35,7 @@
 #include "dbus_p.h"
 #include "contactlistener.h"
 #include "debug_p.h"
+#include "grouprecipients_p.h"
 
 namespace {
 
@@ -302,7 +303,7 @@ void GroupManagerPrivate::eventsAddedSlot(const QList<Event> &events)
             go->setEndTimeT(event.endTimeT());
             go->setSubscriberIdentity(event.subscriberIdentity());
         }
-        go->setRecipients(RecipientList(go->recipients()).unite(event.recipients()));
+        go->setRecipients(groupRecipientsWithEvent(go->chatType(), go->recipients(), event.recipients()));
         if (!event.isRead())
             go->setUnreadMessages(go->unreadMessages() + 1);
         emit q->groupUpdated(go);
