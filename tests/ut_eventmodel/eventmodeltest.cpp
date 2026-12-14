@@ -1389,6 +1389,27 @@ void EventModelTest::testExtraProperties()
     QVERIFY(returnedEvent.extraProperties().isEmpty());
 }
 
+// Views read an event's extra properties through the model, as a map
+void EventModelTest::testExtraPropertiesRole()
+{
+    Event newEvent;
+    newEvent.setGroupId(group1.id());
+    newEvent.setType(Event::IMEvent);
+    newEvent.setDirection(Event::Inbound);
+    newEvent.setStartTime(QDateTime::currentDateTime().addSecs(7));
+    newEvent.setEndTime(newEvent.startTime());
+    newEvent.setLocalUid("/org/freedesktop/Telepathy/Account/gabble/jabber/dut_40localhost0");
+    newEvent.setRecipients(Recipient(newEvent.localUid(), "td@localhost"));
+    newEvent.setExtraProperty("testing", 42);
+    QVERIFY(DatabaseIO::instance()->addEvent(newEvent));
+
+    SingleEventModel model;
+    QVERIFY(model.getEventById(newEvent.id()));
+    QCOMPARE(model.roleNames().value(EventModel::ExtraPropertiesRole), QByteArray("extraProperties"));
+    QVariantMap properties = model.data(model.index(0, 0), EventModel::ExtraPropertiesRole).toMap();
+    QCOMPARE(properties.value("testing").toInt(), 42);
+}
+
 void EventModelTest::testContactMatching_data()
 {
     QTest::addColumn<QString>("localId");

@@ -111,7 +111,8 @@ public:
         FromVCardLabelRole,
         ReadStatusRole,
         SubscriberIdentityRole,
-        IncomingStatusRole
+        IncomingStatusRole,
+        ExtraPropertiesRole
     };
 
     /*!

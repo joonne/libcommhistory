@@ -53,6 +53,7 @@ private slots:
     void testStreaming();
     void testModifyInGroup();
     void testExtraProperties();
+    void testExtraPropertiesRole();
     void testContactMatching_data();
     void testContactMatching();
     void testAddNonDigitRemoteId_data();

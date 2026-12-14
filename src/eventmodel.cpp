@@ -90,6 +90,7 @@ QHash<int, QByteArray> EventModel::roleNames() const
     roles[ReadStatusRole] = "readStatus";
     roles[SubscriberIdentityRole] = "subscriberIdentity";
     roles[IncomingStatusRole] = "incomingStatus";
+    roles[ExtraPropertiesRole] = "extraProperties";
 
     return roles;
 }
@@ -349,6 +350,8 @@ QVariant EventModel::data(const QModelIndex &index, int role) const
         return event.subscriberIdentity();
     case IncomingStatusRole:
         return event.incomingStatus();
+    case ExtraPropertiesRole:
+        return event.extraProperties();
     default:
         qCWarning(lcCommHistory) << Q_FUNC_INFO << ": invalid role??" << role;
         return QVariant();
