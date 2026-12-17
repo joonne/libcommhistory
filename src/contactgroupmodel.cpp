@@ -338,6 +338,7 @@ QHash<int,QByteArray> ContactGroupModel::roleNames() const
     roles[SubscriberIdentityRole] = "subscriberIdentity";
     roles[ContactGroupRole] = "contactGroup";
     roles[TimeSectionRole] = "timeSection";
+    roles[ChatNameRole] = "chatName";
     return roles;
 }
 
@@ -414,6 +415,13 @@ QVariant ContactGroupModel::data(const QModelIndex &index, int role) const
         return g->startTime();
     case SubscriberIdentityRole:
         return g->subscriberIdentity();
+    case ChatNameRole:
+        // A chat room's name, such as its title; empty for a person.
+        for (GroupObject *group : g->groups()) {
+            if (!group->chatName().isEmpty())
+                return group->chatName();
+        }
+        return QString();
     default:
         qCWarning(lcCommHistory) << "ContactGroupModel::data: invalid role??" << role;
         return QVariant();

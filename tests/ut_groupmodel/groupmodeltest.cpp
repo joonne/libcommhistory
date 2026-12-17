@@ -25,6 +25,8 @@
 #include <QDBusConnection>
 #include "groupmodeltest.h"
 #include "groupmodel.h"
+#include "groupmanager.h"
+#include "contactgroupmodel.h"
 #include "event.h"
 #include "common.h"
 #include "databaseio.h"
@@ -794,6 +796,33 @@ void GroupModelTest::limitOffset()
     ids.insert(model.group(model.index(0, 0)).id());
     ids.insert(model.group(model.index(1, 0)).id());
     QCOMPARE(ids, tailIds);
+}
+
+// A conversation list names a chat room by its chatName, as for one group
+void GroupModelTest::contactGroupChatName()
+{
+    Group room;
+    room.setChatType(Group::ChatTypeRoom);
+    room.setChatName("Book club");
+    addTestGroup(room, ACCOUNT1, QString("bookclub@conference.localhost"));
+    QVERIFY(room.id() != -1);
+
+    GroupManager manager;
+    manager.setResolveContacts(GroupManager::DoNotResolve);
+    ContactGroupModel model;
+    model.setManager(&manager);
+    QVERIFY(manager.getGroups());
+
+    QCOMPARE(model.roleNames().value(ContactGroupModel::ChatNameRole), QByteArray("chatName"));
+    QTRY_VERIFY(model.rowCount() > 0);
+    QString chatName;
+    for (int row = 0; row < model.rowCount(); ++row) {
+        const QList<QObject *> groups =
+            model.data(model.index(row, 0), ContactGroupModel::GroupsRole).value<QList<QObject *> >();
+        if (!groups.isEmpty() && qobject_cast<GroupObject *>(groups.first())->id() == room.id())
+            chatName = model.data(model.index(row, 0), ContactGroupModel::ChatNameRole).toString();
+    }
+    QCOMPARE(chatName, QString("Book club"));
 }
 
 void GroupModelTest::cleanupTestCase()

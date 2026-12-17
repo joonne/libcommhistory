@@ -71,7 +71,8 @@ public:
         DisplayNamesRole,
         SubscriberIdentityRole,
         ContactGroupRole,
-        TimeSectionRole
+        TimeSectionRole,
+        ChatNameRole
     };
 
     /*!

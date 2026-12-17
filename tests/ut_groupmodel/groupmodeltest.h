@@ -63,6 +63,7 @@ private slots:
     void limitOffset();
     void noRemoteId();
     void endTimeUpdate();
+    void contactGroupChatName();
     void cleanupTestCase();
     void cleanup();
 
